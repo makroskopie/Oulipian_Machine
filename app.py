@@ -1,14 +1,14 @@
-from mistralai.client import MistralClient
-from mistralai.models.chat_completion import ChatMessage
+# app.py
+from mistralai import Mistral
 import os
 import gradio as gr
 
 # --- Configuration ---
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")  # Hugging Face Spaces uses env vars
-MISTRAL_MODEL = "mistral-large-latest"  # French-trained corpus preferred
+MISTRAL_MODEL = "mistral-large-latest"  # French-trained corpus
 
 # Initialize Mistral client
-mistral_client = MistralClient(api_key=MISTRAL_API_KEY) if MISTRAL_API_KEY else None
+mistral_client = Mistral(api_key=MISTRAL_API_KEY) if MISTRAL_API_KEY else None
 
 # --- Oulipian Constraints ---
 CONSTRAINTS = {
@@ -33,9 +33,9 @@ class OulipianMachine:
         prompt_template = CONSTRAINTS.get(constraint, "Apply a formal Oulipian constraint.")
         instruction = prompt_template.format(param=param)
 
-        # Mistral-specific chat API format
+        # Mistral's latest API format (v0.2.0+)
         messages = [
-            ChatMessage(role="user", content=f"""
+            {"role": "user", "content": f"""
             You are an Oulipian writer. Follow this constraint strictly:
             **Constraint:** {instruction}
             **Input Text:** {text}
@@ -43,14 +43,14 @@ class OulipianMachine:
             Task:
             1. Generate the transformed text.
             2. Add a 1-sentence explanation of how the constraint was satisfied.
-            """)
+            """}
         ]
 
         try:
             response = self.client.chat(
                 model=self.model_name,
                 messages=messages,
-                temperature=0.7  # Balances creativity and constraint adherence
+                temperature=0.7
             )
             return response.choices[0].message.content
         except Exception as e:

@@ -1,14 +1,12 @@
 # app.py
-from mistralai import Mistral
 import os
+import requests
 import gradio as gr
 
 # --- Configuration ---
-MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")  # Hugging Face Spaces uses env vars
-MISTRAL_MODEL = "mistral-large-latest"  # French-trained corpus
-
-# Initialize Mistral client
-mistral_client = Mistral(api_key=MISTRAL_API_KEY) if MISTRAL_API_KEY else None
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
+MISTRAL_API_URL = "https://api.mistral.ai/v1/chat/completions"
+MISTRAL_MODEL = "mistral-large-latest"
 
 # --- Oulipian Constraints ---
 CONSTRAINTS = {
@@ -21,55 +19,52 @@ CONSTRAINTS = {
 }
 
 # --- Core Logic ---
-class OulipianMachine:
-    def __init__(self, client, model_name):
-        self.client = client
-        self.model_name = model_name
+def generate_oulipian_text(text: str, constraint: str, param: str = "") -> str:
+    if not MISTRAL_API_KEY:
+        return "⚠️ Error: Mistral API key not set. Add `MISTRAL_API_KEY` in Hugging Face Spaces secrets."
 
-    def generate(self, text: str, constraint: str, param: str = "") -> str:
-        if not self.client:
-            return "⚠️ Error: Mistral API key not set. Add `MISTRAL_API_KEY` in Hugging Face Spaces secrets."
+    prompt_template = CONSTRAINTS.get(constraint, "Apply a formal Oulipian constraint.")
+    instruction = prompt_template.format(param=param)
 
-        prompt_template = CONSTRAINTS.get(constraint, "Apply a formal Oulipian constraint.")
-        instruction = prompt_template.format(param=param)
+    payload = {
+        "model": MISTRAL_MODEL,
+        "messages": [
+            {
+                "role": "user",
+                "content": f"""
+                You are an Oulipian writer. Follow this constraint strictly:
+                **Constraint:** {instruction}
+                **Input Text:** {text}
 
-        # Mistral's latest API format (v0.2.0+)
-        messages = [
-            {"role": "user", "content": f"""
-            You are an Oulipian writer. Follow this constraint strictly:
-            **Constraint:** {instruction}
-            **Input Text:** {text}
+                Task:
+                1. Generate the transformed text.
+                2. Add a 1-sentence explanation of how the constraint was satisfied.
+                """
+            }
+        ],
+        "temperature": 0.7,
+    }
 
-            Task:
-            1. Generate the transformed text.
-            2. Add a 1-sentence explanation of how the constraint was satisfied.
-            """}
-        ]
+    headers = {
+        "Authorization": f"Bearer {MISTRAL_API_KEY}",
+        "Content-Type": "application/json",
+    }
 
-        try:
-            response = self.client.chat(
-                model=self.model_name,
-                messages=messages,
-                temperature=0.7
-            )
-            return response.choices[0].message.content
-        except Exception as e:
-            return f"⚠️ Mistral API Error: {str(e)}"
-
-# Initialize the machine
-machine = OulipianMachine(mistral_client, MISTRAL_MODEL) if mistral_client else None
+    try:
+        response = requests.post(MISTRAL_API_URL, json=payload, headers=headers)
+        response.raise_for_status()
+        return response.json()["choices"][0]["message"]["content"]
+    except Exception as e:
+        return f"⚠️ Mistral API Error: {str(e)}"
 
 # --- Gradio Interface ---
 def transform_text(text: str, constraint: str, param: str) -> str:
-    if not machine:
-        return "⚠️ Mistral client not initialized. Check your API key."
-    return machine.generate(text, constraint, param)
+    return generate_oulipian_text(text, constraint, param)
 
-# Build the UI
 with gr.Blocks(theme=gr.themes.Soft(), title="The New Oulipian Machine") as demo:
     gr.Markdown("""
     # 🖋️ **The New Oulipian Machine**
-    *A KI-powered workshop for constraint-based literature, using Mistral's French-trained models.*
+    *A KI-powered workshop for constraint-based literature, using Mistral's French-trained REST API.*
     """)
 
     with gr.Row():
@@ -99,5 +94,4 @@ with gr.Blocks(theme=gr.themes.Soft(), title="The New Oulipian Machine") as demo
         outputs=output
     )
 
-# Launch for Hugging Face Spaces
 demo.launch()

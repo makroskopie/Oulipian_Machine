@@ -4,15 +4,15 @@
 > - Modern Large Language Models (LLMs) enable computational analysis and generation of Oulipian texts, but require validation loops to handle tokenization bottlenecks.  
 > - The project integrates OuLiBench’s benchmarking insights and Digital Oulipo’s deterministic constraint application to create a hybrid AI-DH tool.  
 > - Narrative path visualization and participatory design principles enhance user engagement and scholarly analysis.  
-> - The project advances digital humanities by combining archival research, computational creativity, and user-centered design to revitalize Oulipo’s experimental spirit.
+> - The project advances digital humanities by combining computational creativity and user-centered design to revitalize Oulipo’s experimental spirit.
 
 ---
 
 ## Introduction
 
-The Oulipo (Ouvroir de Littérature Potentielle), founded in 1960 by Raymond Queneau and François Le Lionnais, revolutionized literature by treating it as a combinatorial game. The group’s core innovation was imposing formal constraints—such as lipograms (texts excluding specific letters), palindromes, and combinatorial structures—to generate new literary forms and meanings. These constraints are not limitations but creative catalysts, challenging traditional notions of authorship and literary form. The Oulipo’s legacy is preserved in extensive archives, including digitized manuscripts and experimental texts, which have been transcribed and structured by projects like the Oulipo Archival Transcription Project and Princeton University’s Digital Oulipo initiative.
+The Oulipo (Ouvroir de Littérature Potentielle), founded in 1960 by Raymond Queneau and François Le Lionnais, revolutionized literature by treating it as a combinatorial game. The group’s core innovation was imposing formal constraints—such as lipograms (texts excluding specific letters), palindromes, and combinatorial structures—to generate new literary forms and meanings. These constraints are not limitations but creative catalysts, challenging traditional notions of authorship and literary form. 
 
-The advent of large language models (LLMs) and advanced natural language processing (NLP) techniques opens unprecedented opportunities to computationally analyze and generate Oulipian texts. This project proposes the creation of a KI-powered digital workshop, "The New Oulipian Machine," which leverages digitized Oulipo archives and modern LLM APIs to create an interactive platform for exploring and creating experimental literature under Oulipian constraints. By combining digital humanities methods, computational creativity, and archival research, this project aims to bridge literary studies and artificial intelligence, democratizing Oulipo’s experimental techniques for writers, scholars, and artists.
+The advent of large language models (LLMs) and advanced natural language processing (NLP) techniques opens unprecedented opportunities to computationally analyze and generate Oulipian texts. This project proposes the creation of an AI-powered digital workshop, "The New Oulipian Machine," which leverages modern LLM APIs to create an interactive application for exploring and creating experimental literature under Oulipian constraints. By combining digital humanities methods and computational creativity this project aims to bridge literary studies and artificial intelligence, democratizing Oulipo’s experimental techniques for writers, scholars, and artists.
 
 ---
 
@@ -20,7 +20,7 @@ The advent of large language models (LLMs) and advanced natural language process
 
 ### Core Concept and Methodology
 
-The project’s core innovation is the development of an interactive tool that enables both scholars and writers to engage with Oulipian techniques through algorithmic generation. Using multilingual Large Language Models (LLMs) such as Mistral Large 2, the system analyzes digitized Oulipian texts and generates new experimental works that adhere to traditional constraints. The tool allows users to input seed texts, select constraints, and receive AI-generated outputs that can be compared visually with original Oulipian works.
+The project’s core aim is the development of an interactive tool that enables both scholars and writers to engage with Oulipian techniques through algorithmic generation. Using multilingual Large Language Models (LLMs) such as Mistral Large 2, the system analyzes digitized Oulipian texts and generates new experimental works that adhere to traditional constraints. The tool allows users to input seed texts, select constraints, and receive AI-generated outputs that can be compared visually with original Oulipian works.
 
 The project advances digital humanities by providing a novel methodological framework for studying constraint-based literature computationally. It challenges conventional notions of authorship and literary creativity by demonstrating how artificial intelligence can collaborate with human writers to produce texts that are both innovative and structurally constrained. By preserving and revitalizing Oulipo’s experimental spirit through AI, this project not only honors a foundational literary movement but also redraws the boundaries between human creativity and algorithmic artistry in the digital age.
 
@@ -68,28 +68,3 @@ The project aligns with and advances digital humanities scholarship:
 - **Berkman (2017)**: The project operationalizes Berkman’s idea of “programming potential literature” by integrating Oulipo’s constraints with AI.
 - **Calderaro et al. (2025)**: The iterative validation and benchmarking of LLMs on constraints directly aligns with OuLiBench’s goals.
 - **Blumenthal & Hengstebeck (2025)**: The project answers their question—“Does writing have a future in the age of AI?”—by demonstrating AI as a collaborative tool rather than a replacement.
-
-The project’s findings will be disseminated via peer-reviewed journals such as *Digital Scholarship in the Humanities*, *Digital Humanities Quarterly*, and the *International Journal of Digital Humanities*, as well as presentations at ADHO and HASTAC conferences. Collaborations with Oulipo scholars, archivists, and computational linguists will ensure the project’s academic rigor and relevance.
-
----
-
-## Conclusion
-
-The **New Oulipian Machine** project proposes a pioneering fusion of Oulipo’s experimental literary legacy with cutting-edge AI and digital humanities methods. By digitizing and analyzing Oulipian constraints, developing a KI-powered generative system, and creating an interactive web platform, the project will democratize and revitalize constraint-based writing for the 21st century. This initiative not only preserves Oulipo’s heritage but also advances our understanding of how computational tools can expand human creativity, challenging traditional notions of authorship and literary form. The project’s interdisciplinary approach—bridging literary studies, computational linguistics, and digital archiving—positions it as a transformative contribution to digital humanities and experimental literature.
-
----
-
-## Next Steps
-
-1. **Finalize the app** with the corrected `app.py` and `requirements.txt`.
-2. **Test extensively** with different constraints and share feedback.
-3. **Explore the official Oulipo constraints**: [Oulipo Constraints](https://www.oulipo.net/contraintes).
-4. **Contribute**: Add more constraints or improve the UI.
-5. **Prepare the PowerPoint** using the report above and the Google Slides link you shared.
-6. **Record a video presentation** explaining the project’s goals, methodology, and impact.
-
----
-
----
-
-This comprehensive report synthesizes your project’s development, ideas, and scholarly background into a coherent narrative suitable for your PowerPoint and final submission. It highlights the **innovation**, **rigor**, and **interdisciplinary impact** of your work.

@@ -68,3 +68,7 @@ The project aligns with and advances digital humanities scholarship:
 - **Berkman (2017)**: The project operationalizes Berkman’s idea of “programming potential literature” by integrating Oulipo’s constraints with AI.
 - **Calderaro et al. (2025)**: The iterative validation and benchmarking of LLMs on constraints directly aligns with OuLiBench’s goals.
 - **Blumenthal & Hengstebeck (2025)**: The project answers their question—“Does writing have a future in the age of AI?”—by demonstrating AI as a collaborative tool rather than a replacement.
+
+Berkman, Nathalie: „Digital Oulipo. Programming Potential Literature“ DHQ: Digital Humanities Quarterly, vol. 11 no. 3. 2017.
+Blumenthal, Rachel A. and Eric Hengstebeck. “Does Writing Have a Future in the Age of AI?” Arizona Quarterly: A Journal of American Literature, Culture, and Theory, vol. 81 no. 1, 2025, p. 83-119. Project MUSE, https://dx.doi.org/10.1353/arq.2025.a955964.
+Calderaro, Silvio / Miaschi, Alessio and Dell’Orletta Felice: “The OuLiBench Benchmark. Formal Constraints as a Lens into LLM Linguistic Competence”. CLiC-it 2025: Eleventh Italian Conference on Computational Linguistics, September 24 — 26, 2025, Cagliari, Italy.
